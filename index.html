@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Bardia — Discipline. Code. Motion.</title>
+<meta name="description" content="The personal universe of Bardia — chess player, developer, and relentless builder. A cinematic journey through discipline, code, and the things worth chasing.">
+<meta name="theme-color" content="#05070d">
+
+<meta property="og:type" content="website">
+<meta property="og:title" content="Bardia — Discipline. Code. Motion.">
+<meta property="og:description" content="A cinematic personal universe. Chess. Code. Discipline.">
+<meta property="og:image" content="favicon.svg">
+
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%2305070d'/%3E%3Ccircle cx='32' cy='32' r='16' fill='none' stroke='%2300d4ff' stroke-width='3'/%3E%3Ccircle cx='32' cy='32' r='4' fill='%2300d4ff'/%3E%3C/svg%3E">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700;12..96,800&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ================= LOADER ================= -->
+<div class="loader" id="loader" aria-hidden="true">
+  <canvas id="loader-canvas"></canvas>
+  <div class="loader-core"></div>
+  <div class="loader-text">
+    <span class="loader-word">CRAFTING</span>
+    <span class="loader-word">A</span>
+    <span class="loader-word">WORLD</span>
+  </div>
+  <div class="loader-bar"><div class="loader-bar-fill" id="loader-fill"></div></div>
+</div>
+
+<!-- ================= NOISE / GRAIN OVERLAY ================= -->
+<div class="grain" aria-hidden="true"></div>
+
+<!-- ================= NAV ================= -->
+<nav class="nav" id="nav">
+  <a href="#hero" class="nav-mark">B.</a>
+  <ul class="nav-links">
+    <li><a href="#about" data-nav>About</a></li>
+    <li><a href="#favorites" data-nav>Favorites</a></li>
+    <li><a href="#hobbies" data-nav>Enjoy</a></li>
+    <li><a href="#contact" data-nav>Contact</a></li>
+  </ul>
+  <button class="nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<main id="main">
+
+  <!-- ================= HERO ================= -->
+  <section class="hero" id="hero">
+    <canvas id="particle-canvas" aria-hidden="true"></canvas>
+    <div class="quote-field" id="quoteField" aria-hidden="true"></div>
+
+    <div class="hero-content">
+      <p class="hero-eyebrow"><span class="dot"></span> personal universe</p>
+
+      <div class="character-stage" id="characterStage">
+        <div class="character-halo"></div>
+        <div class="character-ground-glow"></div>
+
+        <div class="speech-bubble" id="speechBubble">
+          <span>Hi, I'm Bardia!</span>
+        </div>
+
+        <svg class="character" id="character" viewBox="0 0 300 400" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <radialGradient id="skinShade" cx="35%" cy="30%" r="75%">
+              <stop offset="0%" stop-color="#ffffff"/>
+              <stop offset="55%" stop-color="#f4e9e0"/>
+              <stop offset="100%" stop-color="#e3d2c6"/>
+            </radialGradient>
+            <linearGradient id="hoodieGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#1b4dff"/>
+              <stop offset="100%" stop-color="#0a1a66"/>
+            </linearGradient>
+            <linearGradient id="hairGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#2a2a33"/>
+              <stop offset="100%" stop-color="#0b0b10"/>
+            </linearGradient>
+            <filter id="softGlow" x="-50%" y="-50%" width="200%" height="200%">
+              <feGaussianBlur stdDeviation="6" result="blur"/>
+              <feMerge>
+                <feMergeNode in="blur"/>
+                <feMergeNode in="SourceGraphic"/>
+              </feMerge>
+            </filter>
+          </defs>
+
+          <ellipse class="char-shadow" cx="150" cy="382" rx="70" ry="12"/>
+
+          <!-- back arm (waving) -->
+          <g id="armWave" class="arm-wave">
+            <path d="M205 210 Q248 190 250 150 Q252 128 232 122 Q214 118 210 140 Q206 168 190 190 Z" fill="url(#skinShade)"/>
+            <path d="M205 210 Q248 190 250 150" fill="none" stroke="#d8c4b6" stroke-width="2" opacity=".5"/>
+          </g>
+
+          <!-- body / hoodie -->
+          <path class="char-body" d="M92 400 L92 300 Q92 232 150 224 Q208 232 208 300 L208 400 Z" fill="url(#hoodieGrad)"/>
+          <path d="M150 224 Q208 232 208 300 L196 300 Q194 246 150 236 Z" fill="#000" opacity=".18"/>
+          <path class="hoodie-collar" d="M124 236 Q150 260 176 236 Q176 224 150 220 Q124 224 124 236 Z" fill="#123a99"/>
+          <circle cx="150" cy="252" r="4" fill="#dff2ff"/>
+          <circle cx="150" cy="270" r="4" fill="#dff2ff"/>
+
+          <!-- front arm resting -->
+          <path d="M96 250 Q70 270 74 320 Q76 340 98 338 Q112 336 110 316 L104 262 Z" fill="url(#skinShade)"/>
+
+          <!-- neck -->
+          <rect x="136" y="196" width="28" height="30" rx="10" fill="url(#skinShade)"/>
+
+          <!-- head group (moves with mouse) -->
+          <g id="headGroup">
+            <ellipse cx="150" cy="150" rx="62" ry="66" fill="url(#skinShade)"/>
+
+            <!-- ears -->
+            <ellipse cx="90" cy="152" rx="9" ry="14" fill="url(#skinShade)"/>
+            <ellipse cx="210" cy="152" rx="9" ry="14" fill="url(#skinShade)"/>
+
+            <!-- hair -->
+            <path class="hair-back" d="M86 150 Q80 90 150 78 Q220 90 214 150 Q214 118 150 108 Q86 118 86 150 Z" fill="url(#hairGrad)"/>
+            <path class="hair-front" d="M84 138 Q78 80 150 66 Q222 80 216 138 Q210 104 178 96 Q188 116 172 112 Q176 96 150 96 Q150 114 136 108 Q140 92 118 100 Q128 116 108 112 Q96 118 96 138 Q90 122 84 138 Z" fill="url(#hairGrad)"/>
+
+            <!-- eyebrows -->
+            <path d="M112 132 Q124 124 138 130" fill="none" stroke="#2a2a33" stroke-width="4" stroke-linecap="round"/>
+            <path d="M188 132 Q176 124 162 130" fill="none" stroke="#2a2a33" stroke-width="4" stroke-linecap="round"/>
+
+            <!-- eyes -->
+            <g id="eyeLeft">
+              <ellipse cx="125" cy="150" rx="10" ry="12" fill="#fff"/>
+              <circle cx="127" cy="151" r="6" fill="#12324f"/>
+              <circle cx="129" cy="148" r="2" fill="#fff"/>
+            </g>
+            <g id="eyeRight">
+              <ellipse cx="175" cy="150" rx="10" ry="12" fill="#fff"/>
+              <circle cx="173" cy="151" r="6" fill="#12324f"/>
+              <circle cx="175" cy="148" r="2" fill="#fff"/>
+            </g>
+
+            <!-- blink lids -->
+            <rect id="lidLeft" x="113" y="138" width="24" height="0" fill="#f4e9e0"/>
+            <rect id="lidRight" x="163" y="138" width="24" height="0" fill="#f4e9e0"/>
+
+            <!-- cheeks -->
+            <ellipse cx="115" cy="168" rx="9" ry="5" fill="#ff9d9d" opacity=".35"/>
+            <ellipse cx="185" cy="168" rx="9" ry="5" fill="#ff9d9d" opacity=".35"/>
+
+            <!-- nose -->
+            <path d="M150 152 Q154 162 150 166" fill="none" stroke="#d8b8a6" stroke-width="2.5" stroke-linecap="round"/>
+
+            <!-- smile -->
+            <path id="mouth" d="M126 178 Q150 196 174 178" fill="none" stroke="#7a3b3b" stroke-width="4" stroke-linecap="round"/>
+          </g>
+        </svg>
+      </div>
+
+      <h1 class="hero-title">
+        <span class="line">Discipline</span>
+        <span class="line accent">Over</span>
+        <span class="line">Motivation</span>
+      </h1>
+      <p class="hero-sub">Chess player. Builder. Relentless learner. This is Bardia's world — welcome in.</p>
+      <a href="#about" class="scroll-cue" aria-label="Scroll to explore">
+        <span>Explore</span>
+        <svg width="16" height="24" viewBox="0 0 16 24" fill="none"><path d="M8 1V22M8 22L2 16M8 22L14 16" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+    </div>
+  </section>
+
+  <!-- ================= ABOUT ================= -->
+  <section class="about" id="about">
+    <div class="section-inner">
+      <p class="eyebrow reveal">01 — the story</p>
+      <h2 class="section-title reveal">About&nbsp;Me</h2>
+      <div class="about-grid">
+        <p class="about-text reveal">
+          I'm Bardia — a developer who treats a keyboard the way a boxer treats a heavy bag: every session is training. I build things that work, learn what I don't know yet, and show up again the next day whether or not I feel like it.
+        </p>
+        <p class="about-text reveal">
+          Off-screen, I study the board. Chess taught me patience, pattern, and the cost of a careless move — lessons that carry straight into how I write code and run my life. No shortcuts, no excuses, just reps.
+        </p>
+        <div class="about-stats reveal">
+          <div class="stat"><span class="stat-num" data-count="1000">0</span><span class="stat-label">Hours at the board</span></div>
+          <div class="stat"><span class="stat-num" data-count="24">0</span><span class="stat-label">Hours a day, chasing more</span></div>
+          <div class="stat"><span class="stat-num" data-count="100">0</span><span class="stat-label">Percent, no half-measures</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= FAVORITES ================= -->
+  <section class="favorites" id="favorites">
+    <div class="section-inner">
+      <p class="eyebrow reveal">02 — what moves me</p>
+      <h2 class="section-title reveal">Favorites</h2>
+
+      <h3 class="sub-title reveal">Films</h3>
+      <div class="card-row" id="movieRow"></div>
+
+      <h3 class="sub-title reveal">Series</h3>
+      <div class="card-row" id="seriesRow"></div>
+    </div>
+  </section>
+
+  <!-- ================= HOBBIES ================= -->
+  <section class="hobbies" id="hobbies">
+    <div class="section-inner">
+      <p class="eyebrow reveal">03 — what I chase</p>
+      <h2 class="section-title reveal">Things&nbsp;I&nbsp;Enjoy</h2>
+      <div class="hobby-grid" id="hobbyGrid"></div>
+    </div>
+  </section>
+
+  <!-- ================= CONTACT ================= -->
+  <section class="contact" id="contact">
+    <div class="section-inner">
+      <p class="eyebrow reveal">04 — say hello</p>
+      <h2 class="section-title reveal">Contact</h2>
+      <p class="contact-sub reveal">Open to conversation, collaboration, or a good game of chess.</p>
+
+      <div class="contact-grid" id="contactGrid"></div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <p>Built with discipline, code, and a little neon light. © <span id="year"></span> Bardia.</p>
+  </footer>
+
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
